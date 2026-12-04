@@ -13,6 +13,7 @@ from mathix.ai.ollama_client import ollama_modellerini_al, ai_stream_chat
 from mathix.ai.cloud_client import ai_cloud_chat, DEFAULT_MODELS
 from mathix.ai import sohbet_gecmisi
 
+DEFAULT_OLLAMA_MODEL = "qwen2.5-coder:7b"
 
 # ==============================================================================
 # AI ÖĞRETMEN EKRANI
@@ -32,7 +33,8 @@ class AIOgretmenFrame(tk.Frame):
         self.active_chat_id = None
         self._history_window = None
         self._thinking_widgets = {}
-        self.model_var = tk.StringVar(value="ogretmen:latest")
+        self.model_var = tk.StringVar(value=DEFAULT_OLLAMA_MODEL)
+        self.available_ollama_models = set()
         self.cloud_profiles = {}
         self.active_provider = None
 
@@ -72,7 +74,7 @@ class AIOgretmenFrame(tk.Frame):
                                       fg=SECONDARY_TEXT, bg=BG_COLOR)
         self.status_label.pack(side="left", padx=(0, 10))
 
-        self.model_menu = tk.OptionMenu(right_top, self.model_var, "ogretmen:latest")
+        self.model_menu = tk.OptionMenu(right_top, self.model_var, DEFAULT_OLLAMA_MODEL)
         self.model_menu.config(
             font=("Arial", 9, "bold"), bg=CARD_COLOR, fg=TEXT_COLOR,
             activebackground=CARD_LIGHT, activeforeground=TEXT_COLOR,
@@ -350,21 +352,39 @@ class AIOgretmenFrame(tk.Frame):
     def update_models_ui(self, names):
         menu = self.model_menu["menu"]
         menu.delete(0, "end")
-        if not names:
-            self.model_var.set("ogretmen:latest")
-            self.set_status("Model bulunamadı", RED)
-            return
-        self.model_var.set(
-            "ogretmen:latest" if "ogretmen:latest" in names else names[0]
+        self.available_ollama_models = set(names)
+
+        default_is_installed = DEFAULT_OLLAMA_MODEL in self.available_ollama_models
+        default_label = (DEFAULT_OLLAMA_MODEL if default_is_installed else
+                         f"{DEFAULT_OLLAMA_MODEL} (kurulu değil)")
+        menu.add_command(
+            label=default_label,
+            command=lambda name=DEFAULT_OLLAMA_MODEL: self._select_ollama_model(name),
         )
-        for n in names:
-            menu.add_command(label=n, command=lambda name=n: self._select_ollama_model(name))
+        for name in names:
+            if name == DEFAULT_OLLAMA_MODEL:
+                continue
+            menu.add_command(
+                label=name, command=lambda model=name: self._select_ollama_model(model)
+            )
+
+        # Ollama'nın asenkron model listesi varsayılan seçimi değiştirmesin.
+        self.model_var.set(DEFAULT_OLLAMA_MODEL)
+        if default_is_installed:
+            self.set_status("Qwen modeli hazır", GREEN_ACTIVE)
+        elif names:
+            self.set_status("Qwen seçili; Ollama'da kurulu değil", RED)
+        else:
+            self.set_status("Ollama modeli bulunamadı", RED)
 
     def _select_ollama_model(self, name):
         self.active_provider = None
         self.model_var.set(name)
         self.api_btn.config(text="＋ API Ekle")
-        self.set_status("Ollama modeli seçildi", GREEN_ACTIVE)
+        if name in self.available_ollama_models:
+            self.set_status("Ollama modeli seçildi", GREEN_ACTIVE)
+        else:
+            self.set_status("Bu model Ollama'da kurulu değil", RED)
 
     def set_status(self, text, color):
         self.status_label.config(text=text, fg=color)
@@ -678,10 +698,18 @@ class AIOgretmenFrame(tk.Frame):
         system_message = {
             "role": "system",
             "content": (
-                "Sen MATHİX eğitim oyunundaki AI Öğretmensin. Karşındaki "
-                f"öğrenci {self.student_grade}. sınıf "
-                "seviyesinde. Türkçe konuş. Samimi, sabırlı ol ve adım adım "
-                "açıkla."
+                "Sen MATHİX AI Öğretmensin; Türkçe, sabırlı ve anlaşılır konuş. "
+                f"Öğrenci {self.student_grade}. sınıf seviyesinde. "
+                "Öğrenci bir matematik sorusuna cevap verdiğinde, konuşmadaki "
+                "en son soruyu bul ve öğrencinin cevabından bağımsız olarak "
+                "yeniden çöz. Cevabı kontrol etmeden yanlış deme. Sayısal "
+                "cevapları matematiksel eşdeğerliğe göre karşılaştır; ondalık "
+                "virgül/nokta ve eşdeğer kesir gösterimlerini doğru kabul et. "
+                "Cevap doğruysa bunu açıkça söyle; öğrencinin cevabını yalnızca "
+                "tekrar edip bırakma, kısa bir doğrulama veya sonraki adımı sun. "
+                "Yanlışsa hangi işlemin neden yanlış olduğunu kısa ve somut "
+                "anlat. Önceki soru konuşmada yoksa tahmin yürütme, soruyu tekrar "
+                "iste. Matematik hesabını yapmadan doğruluk iddiasında bulunma."
             ),
         }
         conversation = [system_message] + self.history[-12:]

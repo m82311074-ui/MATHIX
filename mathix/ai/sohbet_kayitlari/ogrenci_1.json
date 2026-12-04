@@ -1,5 +1,181 @@
 [
   {
+    "id": "552f2b5e-4726-448e-842d-fe05dd5fd1f9",
+    "title": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle.",
+    "created_at": "2026-12-04T21:02:56+03:00",
+    "updated_at": "2026-12-04T21:03:18+03:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle."
+      },
+      {
+        "role": "assistant",
+        "content": "Tabii ki, size uygun bir soru sorabilirim. İşte sorunuz:\n\n5 + 3 = ?\n\nBu soruyu cevaplayabilir misiniz?"
+      },
+      {
+        "role": "user",
+        "content": "8"
+      },
+      {
+        "role": "assistant",
+        "content": "Tebrikler! Doğru cevap 8'dir. Bu soruyu başarıyla çözdüğünüz için mutlu oldum. Sonraki soruya geçebiliriz."
+      },
+      {
+        "role": "user",
+        "content": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle."
+      },
+      {
+        "role": "assistant",
+        "content": "Tabii ki, size uygun bir soru sorabilirim. İşte sorunuz:\n\n2 x 4 = ?\n\nBu soruyu cevaplayabilir misiniz?"
+      },
+      {
+        "role": "user",
+        "content": "8"
+      },
+      {
+        "role": "assistant",
+        "content": "Tebrikler! Doğru cevap 8'dir. Bu soruyu başarıyla çözdüğünüz için mutlu oldum. Sonraki soruya geçebiliriz."
+      }
+    ]
+  },
+  {
+    "id": "d56aa29f-21dd-4d0a-bae4-035b76e3ac62",
+    "title": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle.",
+    "created_at": "2026-12-04T21:01:14+03:00",
+    "updated_at": "2026-12-04T21:02:27+03:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle."
+      },
+      {
+        "role": "assistant",
+        "content": "Tabii ki, 5. sınıf seviyesinde uygun bir soru sormamı isterim. İşte soru:\n\n**Soru:** 34 + 27 = ?\n\nŞimdi cevabınızı bekliyorum."
+      },
+      {
+        "role": "user",
+        "content": "61"
+      },
+      {
+        "role": "assistant",
+        "content": "Cevabınız 61. Bu doğru! Tebrikler, iyi çalışıyorsunuz. Sonraki soruya geçebilirsiniz."
+      },
+      {
+        "role": "user",
+        "content": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle."
+      },
+      {
+        "role": "assistant",
+        "content": "Tabii ki, 5. sınıf seviyesinde uygun bir soru sormamı isterim. İşte soru:\n\n**Soru:** 45 - 18 = ?\n\nŞimdi cevabınızı bekliyorum."
+      },
+      {
+        "role": "user",
+        "content": "-27"
+      },
+      {
+        "role": "assistant",
+        "content": "Üzgünüm, bu cevap doğru değil. Doğru cevap 27 olmalıdır. 45'ten 18 çıkarıldığında, sonuç 27 olur. Yine de iyi çalışıyorsunuz! Başka bir soruya geçebilirsiniz."
+      },
+      {
+        "role": "user",
+        "content": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle."
+      },
+      {
+        "role": "assistant",
+        "content": "Tabii ki, 5. sınıf seviyesinde uygun bir soru sormamı isterim. İşte soru:\n\n**Soru:** 23 × 3 = ?\n\nŞimdi cevabınızı bekliyorum."
+      },
+      {
+        "role": "user",
+        "content": "69"
+      },
+      {
+        "role": "assistant",
+        "content": "Cevabınız 69. Bu doğru! Tebrikler, iyi çalışıyorsunuz. Sonraki soruya geçebilirsiniz."
+      }
+    ]
+  },
+  {
+    "id": "ddbbd3c6-f6ea-405a-98ec-7309ccb11b31",
+    "title": "selam",
+    "created_at": "2026-12-04T20:50:47+03:00",
+    "updated_at": "2026-12-04T20:53:15+03:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "selam"
+      },
+      {
+        "role": "assistant",
+        "content": "Selam! Size nasıl yardımcı olabilirim?"
+      },
+      {
+        "role": "user",
+        "content": "Bu matematik sorusunda nasıl bir yol izlemeliyim? Bana sadece ipucu ver."
+      },
+      {
+        "role": "assistant",
+        "content": "Tabii ki yardımcı olabilirim! Lütfen soruyu paylaşın ve size en uygun ipucu veririm."
+      },
+      {
+        "role": "user",
+        "content": "5. sınıf matematik önemli konularını özetle."
+      },
+      {
+        "role": "assistant",
+        "content": "Tabii ki, size 5. sınıf matematikte önemli konuları özetleyebilirim:\n\n1. **Toplama ve Çıkarma**: Bu, en temel matematiksel işlemlerdir. Sizlerinizi belirli sayılar arasındaki farkı ve toplamını bulmaları gerekiyor.\n\n2. **Çarpma ve Bölme**: Bu, toplama ve çıkarmayı daha karmaşık hale getiren işlemlerdir. Sizlerinizi belirli sayılar arasındaki çarpımını ve bölümü bulmaları gerekiyor.\n\n3. **Tam Sayılar ve Ondalıklı Sayılar**: Bu, tam sayılara ve ondalıklı sayılara giriş yapar. Burada, sayıları karşılaştırmak, sıralamak ve karşılaştırmalı işlemler yapmak önemlidir.\n\n4. **Geometri**: Bu, şekilleri ve miktarlari anlamak için önemli bir konudur. Daire, dikdörtgen, üçgen ve diğer çokgenler hakkında bilgi almanız gerekiyor.\n\n5. **Ölçüm ve Birimler**: Bu, dünyada nelerin ne ölçüde olduğunu anlamak için önemli bir konudur. Metre, santimetre, gram ve kilogram gibi birimleri anlamak ve kullanmak gerekiyor.\n\n6. **Veri Analizi ve İstatistik**: Bu, verileri anlamak ve anlamak için önemli bir konudur. Verileri toplamak, sıralamak, karşılaştırmak ve görselleştirmek gibi işlemler yapmanız gerekiyor.\n\nBu, 5. sınıf matematikte bazı önemli konuları özetliyor. Başka konular varsa bana bildirin!"
+      },
+      {
+        "role": "user",
+        "content": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle."
+      },
+      {
+        "role": "assistant",
+        "content": "Tabii ki, size uygun bir matematik sorusu sorabilirim. İşte bir soru:\n\n**Soru:** \n5. sınıf öğrencilerinin bir okulda toplandı. Toplam öğrenci sayısı 45'dir. Bu öğrencilerin 25'i erkek, kalanları ise kızdır. Kaç kız öğrenci var?\n\n**İpucu:** \nKız öğrencilerin sayısını bulmak için toplam öğrenci sayısından erkek öğrencilerin sayısını çıkarın.\n\nBunun cevabı nedir?"
+      },
+      {
+        "role": "user",
+        "content": "20"
+      },
+      {
+        "role": "assistant",
+        "content": "Tebrikler! Yanlış cevabı buldunuz. Doğru cevap 20'dir. Kız öğrencilerin sayısı 20'dir.\n\nİşte adım adım çözüm:\n\n1. Toplam öğrenci sayısı: 45\n2. Erkek öğrenci sayısı: 25\n3. Kız öğrenci sayısı = Toplam öğrenci sayısı - Erkek öğrenci sayısı\n   = 45 - 25\n   = 20\n\nDoğru cevap 20'tir. Başka bir soru sorabilirim veya daha fazla yardıma ihtiyacınız olursa bana bildirin!"
+      },
+      {
+        "role": "user",
+        "content": "doğru cevabı verdim"
+      },
+      {
+        "role": "assistant",
+        "content": "Teşekkür ederim! Doğru cevabı bulduğunu duydum. Başka bir soru sorabilirim veya daha fazla yardıma ihtiyacınız olursa bana bildirin!"
+      },
+      {
+        "role": "user",
+        "content": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle."
+      },
+      {
+        "role": "assistant",
+        "content": "Tabii ki, size uygun bir matematik sorusu sorabilirim. İşte bir soru:\n\n**Soru:** \nBir alışveriş yapmak için 50 TL'ye sahip bir çocuğa, 10 TL'ye bir kitap ve 5 TL'ye bir kaleme ihtiyaç duyuyor. Kaç kitap ve kaç kaleme alabilir?\n\n**İpucu:** \nKitap ve kalem fiyatlarını kullanarak toplam 50 TL'yi kullanmayı unutmayın.\n\nBunun cevabı nedir?"
+      },
+      {
+        "role": "user",
+        "content": "cevap 35"
+      },
+      {
+        "role": "assistant",
+        "content": "Üzgünüm, cevabı yanlış buldunuz. Doğru cevabı bulmak için, kitap ve kaleme harcanan toplam tutarı 50 TL'yi aşamamak gerekiyor.\n\nİşte adım adım çözüm:\n\n1. Kitap fiyatı: 10 TL\n2. Kalem fiyatı: 5 TL\n3. 1 kitap ve 1 kalem toplamı: 10 TL + 5 TL = 15 TL\n4. Toplam 50 TL'yi kullanarak kaç kitap ve kaç kaleme alabileceğimizi bulmalıyız.\n\nKullanabileceğimiz en fazla kitap ve kalem sayısı:\n- 50 TL / 15 TL = 3.33 (bölüm sonucu tam kitap ve kalem alamayız)\n\nBu nedenle, en fazla 3 kitap ve 1 kalem alabiliriz.\n\nDoğru cevap: 3 kitap ve 1 kalem\n\nBaşka bir soru sorabilirim veya daha fazla yardıma ihtiyacınız olursa bana bildirin!"
+      },
+      {
+        "role": "user",
+        "content": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle."
+      },
+      {
+        "role": "assistant",
+        "content": "Tabii ki, size uygun bir matematik sorusu sorabilirim. İşte bir soru:\n\n**Soru:** \nBir dairenin çapı 7 cm'dir. Dairenin alanını ve çevresini bulmaya çalışalım. \n\n**İpucu:** \nDairenin alanını bulmak için dairenin yarıçapını ve çevresini bulmaya çalışalım.\n\nBunun cevabı nedir?"
+      }
+    ]
+  },
+  {
     "id": "6bcee403-69db-470b-abb6-eb9d9eca90ad",
     "title": "selam",
     "created_at": "2026-11-20T20:49:12+03:00",

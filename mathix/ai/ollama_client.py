@@ -102,7 +102,7 @@ def ai_stream_chat(model, messages, on_chunk, on_done, on_error, stop_event,
                 "messages": messages,
                 "stream": True,
                 "keep_alive": "10m",
-                "options": {"temperature": 0.65, "top_p": 0.9},
+                "options": {"temperature": 0.2, "top_p": 0.85},
             }
             req = urllib.request.Request(
                 f"{OLLAMA_BASE_URL}/api/chat",
