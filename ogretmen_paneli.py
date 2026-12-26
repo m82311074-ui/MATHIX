@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Muhammed Can
+# Licensed under the GNU GPL v3.0.
 """MATHİX — Öğretmen Paneli.
 
 Öğrenci ve sınıf bazlı istatistikleri görüntüler.
@@ -17,7 +19,7 @@ from mathix.config import (
     BG_COLOR, CARD_COLOR, CARD_LIGHT, TEXT_COLOR, SECONDARY_TEXT,
     BLUE, BLUE_ACTIVE, GREEN, GREEN_ACTIVE, RED, YELLOW,
     PURPLE, PURPLE_ACT,
-    FONT_TITLE, FONT_SUBTITLE, FONT_HEADING, FONT_BODY,
+    FONT_TITLE, FONT_SUBTITLE, FONT_HEADING, FONT_BODY, DEFAULT_OLLAMA_MODEL,
 )
 from mathix.ui.widgets import HoverButton
 from mathix import database as db
@@ -908,35 +910,45 @@ class OgrencilerSekmesi(tk.Frame):
             self.ai_durum_lbl.config(text="⚠ Veri yok", fg=RED)
             return
 
-        dogru = sum(1 for c in cevaplar if c["dogru_mu"])
-        yanlis = len(cevaplar) - dogru
-        isabet = (dogru / len(cevaplar) * 100) if cevaplar else 0
+        degerlendirilen = [
+            c for c in cevaplar if c.get("kaynak") != "banka_bekliyor"
+        ]
+        dogrulanmamis = len(cevaplar) - len(degerlendirilen)
+        dogru = sum(1 for c in degerlendirilen if c.get("dogru_mu"))
+        yanlis = len(degerlendirilen) - dogru
+        isabet = (dogru / len(degerlendirilen) * 100) if degerlendirilen else 0
 
         satirlar = [
             f"Öğrenci: {ozet['isim']}",
             f"Sınıf: {ozet['sinif']}. sınıf",
             f"Toplam cevap: {len(cevaplar)}",
-            f"Doğru: {dogru}  |  Yanlış: {yanlis}  |  İsabet: %{isabet:.1f}",
+            f"Doğrulanmış: {dogru} doğru, {yanlis} yanlış  |  "
+            f"İsabet: %{isabet:.1f}  |  Doğrulanmamış: {dogrulanmamis}",
+            "Durum ve sayılar uygulama tarafından hesaplanmıştır; değiştirilemez.",
             f"Ortalama cevap süresi: {ozet['ort_sure'] or 0:.2f} sn",
             "",
             "SON 30 CEVAP:",
         ]
         for c in cevaplar[:30]:
-            durum = "✓" if c["dogru_mu"] else "✗"
+            if c.get("kaynak") == "banka_bekliyor":
+                durum = "DOĞRULANMADI"
+                dogru_cevap = "Henüz doğrulanmadı"
+            else:
+                durum = "DOĞRU" if c.get("dogru_mu") else "YANLIŞ"
+                dogru_cevap = c.get("dogru_cevap", "Belirtilmemiş")
             satirlar.append(
-                f"{durum} [{c['zorluk']}] {c['soru_metni']} "
-                f"→ Öğrenci: {c['verilen_cevap']} | Doğru: {c['dogru_cevap']}"
+                f"[{durum}] [{c.get('zorluk', 'Belirtilmemiş')}] {c['soru_metni']} "
+                f"→ Öğrenci: {c.get('verilen_cevap', '')} | Doğru: {dogru_cevap}"
             )
 
         satirlar += [
             "",
-            "Görev: Bu öğrenciye öğretmen gözüyle değil, ona doğrudan "
-            "hitap eden sıcak bir kişisel geri bildirim yaz. İçersin:",
-            "1) Kısa motivasyon cümlesi",
-            "2) Güçlü olduğu konular",
-            "3) Zayıf olduğu konular (somut örnekle)",
-            "4) 3 somut çalışma önerisi",
-            "5) Cesaretlendirici kapanış",
+            "Görev: Öğretmene yönelik kısa bir değerlendirme ve uygulanabilir "
+            "öneriler yaz:",
+            "1) Sonuçları bir cümlede özetle",
+            "2) Yalnızca doğrulanmış doğru cevaplardan güçlü yönleri belirt",
+            "3) Doğrulanmış yanlış cevapları somut örnekle açıkla",
+            "4) Veriye dayalı 2-3 çalışma önerisi sun; kanıt yoksa konu önerme",
         ]
 
         mesajlar = [
@@ -944,11 +956,18 @@ class OgrencilerSekmesi(tk.Frame):
                 "role": "system",
                 "content": (
                     "Sen MATHİX eğitim platformunun AI Öğretmenisin. "
-                    "Bir öğretmenin panelinde, öğretmene bir öğrenci "
-                    "hakkında profesyonel pedagojik değerlendirme "
-                    "yazıyorsun. Türkçe yaz. Başlıklar ve madde işaretleri "
-                    "kullan. 200 kelimeyi geçme. Öğretmene 'şu öğrenci için "
-                    "şunları yapabilirsiniz' tarzında somut öneriler ver."
+                    "Öğretmen paneli için Türkçe ve profesyonel bir öğrenci "
+                    "değerlendirmesi yaz. Uygulamanın hesapladığı doğrulanmış "
+                    "doğru/yanlış sayılarını ve isabet oranını aynen koru; "
+                    "değiştirme. Sadece doğrulanmış yanlış cevaplardan zorlanılan "
+                    "konu çıkar ve her öneriyi ilgili soruya bağla. Konu adı soru "
+                    "metninden açıkça belli değilse uydurma. DOĞRULANMADI işaretli "
+                    "cevapları doğru veya yanlış sayma, bu cevaplara dayanarak "
+                    "başarı ya da eksik iddiası kurma. Veride olmayan başarı, hata, "
+                    "konu veya alışkanlık uydurma. Doğru cevaplardan güçlü yön "
+                    "çıkar; yeterli veri yoksa bunu açıkça belirt. Öğretmene yönelik "
+                    "2-3 somut öneri sun. Başlık ve maddeler kullan, 200 kelimeyi "
+                    "geçme."
                 ),
             },
             {"role": "user", "content": "\n".join(satirlar)},
@@ -990,7 +1009,7 @@ class OgrencilerSekmesi(tk.Frame):
                 pass
 
         ai_stream_chat(
-            "ogretmen:latest", mesajlar,
+            DEFAULT_OLLAMA_MODEL, mesajlar,
             on_chunk, on_done, on_error, self.ai_stop_event,
         )
 
@@ -1010,7 +1029,7 @@ class OgrencilerSekmesi(tk.Frame):
         self.ai_text.insert(
             "end",
             f"\n\n⚠️ AI'ya bağlanılamadı:\n{err}\n\n"
-            "Ollama'nın çalıştığından ve 'ogretmen:latest' modelinin "
+            "Ollama'nın çalıştığından ve 'qwen2.5-coder:7b' modelinin "
             "yüklü olduğundan emin ol.",
         )
         self.ai_text.config(state="disabled")

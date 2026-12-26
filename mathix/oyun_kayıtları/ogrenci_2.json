@@ -1,0 +1,57 @@
+{
+  "ogrenci_id": "2",
+  "ogrenci_adi": "muhammed",
+  "oyunlar": [
+    {
+      "zaman": "2026-12-09T16:59:38+03:00",
+      "oyun": "Euler'ün Macerası",
+      "puan": 295,
+      "sonuc": "yarıda bırakıldı",
+      "ayrintilar": {
+        "seviye": 3,
+        "toplam_seviye": 10,
+        "dogru": 2,
+        "yanlis": 0
+      }
+    },
+    {
+      "zaman": "2026-12-09T17:01:46+03:00",
+      "oyun": "Fibonacci'nin Yılanı",
+      "puan": 430,
+      "sonuc": "tamamlandı",
+      "ayrintilar": {
+        "seviye": 5,
+        "yenen_yem": 21,
+        "dogru": 4,
+        "yanlis": 1,
+        "en_yuksek_puan": 430
+      }
+    },
+    {
+      "zaman": "2026-12-09T17:02:58+03:00",
+      "oyun": "Ramanujan'ın Yarışı",
+      "puan": 0,
+      "sonuc": "tamamlandı",
+      "ayrintilar": {
+        "dogru": 0,
+        "yanlis": 33,
+        "isabet_yuzdesi": 0.0,
+        "cozulen_soru": 33,
+        "en_uzun_seri": 0,
+        "sure_saniye": 60
+      }
+    },
+    {
+      "zaman": "2026-12-09T17:08:10+03:00",
+      "oyun": "Newton'un İntikamı",
+      "puan": 5960,
+      "sonuc": "yarıda bırakıldı",
+      "ayrintilar": {
+        "dalga": 8,
+        "dogru": 2,
+        "yanlis": 1,
+        "toplam_soru": 3
+      }
+    }
+  ]
+}

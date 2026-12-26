@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Muhammed Can
+# Licensed under the GNU GPL v3.0.
 """MATHİX — Renkler, fontlar ve sabitler."""
 
 # Ana renk paleti
@@ -50,6 +52,7 @@ FONT_BTN = ("Segoe UI", 12, "bold")
 
 # Sabitler
 OLLAMA_BASE_URL = "http://127.0.0.1:11434"
+DEFAULT_OLLAMA_MODEL = "qwen2.5-coder:7b"
 SORU_BANKASI_DOSYA_ADLARI = (
     "1-12_sinif_matematik_100er_soru.txt",
     "mathix_soru_bankasi.txt",

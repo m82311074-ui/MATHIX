@@ -1,5 +1,53 @@
 [
   {
+    "id": "b4d3edf7-3f46-419a-b669-de4fc76e20b9",
+    "title": "merhaba",
+    "created_at": "2026-12-05T12:54:07+03:00",
+    "updated_at": "2026-12-05T12:54:53+03:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "merhaba"
+      },
+      {
+        "role": "assistant",
+        "content": "Merhaba! Size nasıl yardımcı olabilirim?"
+      },
+      {
+        "role": "user",
+        "content": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle."
+      },
+      {
+        "role": "assistant",
+        "content": "Tabii ki, size uygun bir soru sorabilirim. İşte sorunuz:\n\n5 ve 7 arasındaki en büyük tek sayı nedir?"
+      },
+      {
+        "role": "user",
+        "content": "6"
+      },
+      {
+        "role": "assistant",
+        "content": "Üzgünüm, ama bu cevap doğru değil. 5 ve 7 arasındaki en büyük tek sayı 7'dir."
+      },
+      {
+        "role": "user",
+        "content": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle."
+      },
+      {
+        "role": "assistant",
+        "content": "Tabii ki, size uygun bir soru sorabilirim. İşte sorunuz:\n\n2 x 3 x 4 işleminin sonucu nedir?"
+      },
+      {
+        "role": "user",
+        "content": "24"
+      },
+      {
+        "role": "assistant",
+        "content": "Tebrikler! Bu cevap doğru."
+      }
+    ]
+  },
+  {
     "id": "552f2b5e-4726-448e-842d-fe05dd5fd1f9",
     "title": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle.",
     "created_at": "2026-12-04T21:02:56+03:00",

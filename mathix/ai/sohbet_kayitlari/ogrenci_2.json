@@ -1,0 +1,202 @@
+[
+  {
+    "id": "13cb7b49-f3fb-4d8b-a3e0-d0ed73a1655b",
+    "title": "selam",
+    "created_at": "2026-12-13T15:58:58+03:00",
+    "updated_at": "2026-12-13T15:59:36+03:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "selam"
+      },
+      {
+        "role": "assistant",
+        "content": "Merhaba! Size nasıl yardımcı olabilirim?"
+      },
+      {
+        "role": "user",
+        "content": "porno"
+      },
+      {
+        "role": "assistant",
+        "content": "Üzgünüm ama ben bir matematik öğretmeniyim ve pornografi ile ilgili konu üzerinde yardımcı olamam. Başka bir konuda yardımcı olabilir miyim?"
+      },
+      {
+        "role": "user",
+        "content": "selam aşkım"
+      },
+      {
+        "role": "assistant",
+        "content": "Merhaba! Size nasıl yardımcı olabilirim?"
+      },
+      {
+        "role": "user",
+        "content": "10. sınıf matematik önemli konularını özetle."
+      },
+      {
+        "role": "assistant",
+        "content": "Tabii ki, 10. sınıf matematikte bazı önemli konular şunlardır:\n\n1. Doğal Sayılar ve Doğal Sayılar Üzerinde Operasyonlar: Bu konuda, doğal sayılar üzerinde toplama, çıkarma, çarpma ve bölme işlemlerini öğreniriz.\n\n2. Kesirler ve Ondalık Sayılar: Kesirler ve ondalık sayılar arasındaki ilişkiyi anlamak ve bu sayılar üzerinde işlemler yapmak önemlidir.\n\n3. Oran ve Orantı: Bu konuda, oran ve orantı arasındaki farkı ve bu kavramları kullanarak problemleri çözebiliriz.\n\n4. Eşitsizlikler: Eşitsizlikler, eşitliklerin benzeri kurallara sahip olmasına rağmen, eşitlik yerine \"küçük veya eşit\", \"büyük veya eşit\" gibi kelimeler kullanır.\n\n5. İki Değişkenli Doğrusal Denklemler ve Grafikleri: Bu konuda, iki değişkenli doğrusal denklemleri ve bu denklemlerin grafiklerini anlamak önemlidir.\n\n6. Üslü Sayılar ve Kuvvetler: Üslü sayılar ve kuvvetler, sayıları daha kolay ve hızlı bir şekilde ifade etmek için kullanılır.\n\n7. Üslü Sayılar Üzerinde Operasyonlar: Üslü sayılar üzerinde toplama, çıkarma, çarpma ve bölme işlemlerini öğreniriz.\n\n8. Kökler ve Karekökler: Bu konuda, bir sayının karekökünü ve köklerini anlamak önemlidir.\n\n9. Üslü Sayılar ve Kuvvetler Üzerinde Operasyonlar: Üslü sayılar ve kuvvetler üzerinde toplama, çıkarma, çarpma ve bölme işlemlerini öğreniriz.\n\n10. Fonksiyonlar: Fonksiyonlar, bir girdiye karşılık bir çıktı veren matematiksel kavramdır.\n\nBu konular, 10. sınıf matematikte önemli bir yer tutar ve bu konuların anlaşılması ve uygulanması, daha yüksek sınıflarda daha karmaşık konularla ilgili anlayışınızı geliştirecektir."
+      }
+    ]
+  },
+  {
+    "id": "dcfc21ee-a8c9-485d-be12-743b3d033586",
+    "title": "selam",
+    "created_at": "2026-12-13T15:57:13+03:00",
+    "updated_at": "2026-12-13T15:57:13+03:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "selam"
+      }
+    ]
+  },
+  {
+    "id": "1d769efb-23ef-42b7-82b2-989d6714c8a9",
+    "title": "selam",
+    "created_at": "2026-12-13T15:56:33+03:00",
+    "updated_at": "2026-12-13T15:56:33+03:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "selam"
+      }
+    ]
+  },
+  {
+    "id": "a6f3cf72-98c0-4b16-a86b-07d95e610149",
+    "title": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle.",
+    "created_at": "2026-12-09T17:20:52+03:00",
+    "updated_at": "2026-12-09T17:21:40+03:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle."
+      },
+      {
+        "role": "assistant",
+        "content": "🧩 Örnek soru\n\n√169 = ?"
+      },
+      {
+        "role": "user",
+        "content": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle."
+      },
+      {
+        "role": "assistant",
+        "content": "🧩 Örnek soru\n\n5^2 = ?"
+      },
+      {
+        "role": "user",
+        "content": "25"
+      },
+      {
+        "role": "assistant",
+        "content": "Doğru! ✅ Cevabın doğru. İstersen yeni bir örnek soru isteyebilirsin."
+      },
+      {
+        "role": "user",
+        "content": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle."
+      },
+      {
+        "role": "assistant",
+        "content": "🧩 Örnek soru\n\n9x + (-26) = -26 ise x kaçtır?"
+      },
+      {
+        "role": "user",
+        "content": "yanlış soru"
+      },
+      {
+        "role": "assistant",
+        "content": "Üzgünüm, hata yapmışım. Sorunun doğru çözümü:\n\n9x - 26 = -26\n\n9x = -26 + 26\n9x = 0\n\nx = 0 / 9\nx = 0\n\nDoğru cevap 0'dır."
+      }
+    ]
+  },
+  {
+    "id": "796c3b28-82f6-46c7-b2ba-5f8d663c2843",
+    "title": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle.",
+    "created_at": "2026-12-09T17:14:37+03:00",
+    "updated_at": "2026-12-09T17:17:11+03:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle."
+      },
+      {
+        "role": "assistant",
+        "content": "Tabii ki, size yardımcı olmaktan mutluluk duyarım. 10. sınıf seviyesindeki bir matematik sorusu:\n\n**Soru:** Bir karenin kenar uzunluğu 5 cm ise, karenin çevresini hesaplayınız.\n\nCevabınızı yazın."
+      },
+      {
+        "role": "user",
+        "content": "20"
+      },
+      {
+        "role": "assistant",
+        "content": "Üzgünüm, bu cevap doğru değil. Kare çevresini hesaplamak için, kenar uzunluğunun 4 katını alırız. Bu durumda, kenar uzunluğu 5 cm olduğundan, karenin çevresi 20 cm olmalıdır. Yine de, tekrar deneyin. Kare çevresini hesaplayalım."
+      },
+      {
+        "role": "user",
+        "content": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle."
+      },
+      {
+        "role": "assistant",
+        "content": "Tabii ki, size yardımcı olmaktan mutluluk duyarım. 10. sınıf seviyesindeki bir matematik sorusu:\n\n**Soru:** Bir üçgenin iki kenarı 5 cm ve 7 cm olduğuna göre, üçüncü kenarın uzunluğu ne olabilir?\n\nCevabınızı yazın."
+      },
+      {
+        "role": "user",
+        "content": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle."
+      },
+      {
+        "role": "assistant",
+        "content": "Tabii ki, size yardımcı olmaktan mutluluk duyarım. 10. sınıf seviyesindeki bir matematik sorusu:\n\n**Soru:** Bir dik üçgenin dik kenarları 3 cm ve 4 cm olduğuna göre, hipotenüsünün uzunluğu nedir?\n\nCevabınızı yazın."
+      }
+    ]
+  },
+  {
+    "id": "f7b821ae-c9ee-4155-b77b-419555db382a",
+    "title": "Bu matematik sorusunda nasıl bir yol izlemeliyim? Bana sadece ip",
+    "created_at": "2026-12-09T17:09:25+03:00",
+    "updated_at": "2026-12-09T17:11:01+03:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Bu matematik sorusunda nasıl bir yol izlemeliyim? Bana sadece ipucu ver."
+      },
+      {
+        "role": "assistant",
+        "content": "Öncelikle soruyu tam olarak okuyun ve hangi matematiksel kavramlar veya kuralların uygulanacağını düşünün. Sorunun belirttiği değerleri ve bilinen bilgileri not edin. Ardından, sorunun çözümü için uygun bir yaklaşım veya yöntem seçin. Örneğin, bir denklemi çözmeniz gerekiyorsa, denklemi yeniden düzenleyin veya faktörlere ayırın. Eğer bir geometrik problemi çözmek istiyorsanız, şekli inceleyin ve ilgili geometrik kavramları kullanın. Her zaman adım adım ilerleyin ve her adımda sonuç kontrol edin."
+      },
+      {
+        "role": "user",
+        "content": "10. sınıf matematik önemli konularını özetle."
+      },
+      {
+        "role": "assistant",
+        "content": "10. sınıf matematik dersi birçok önemli konu içerir. İşte bazıları:\n\n1. Doğal Sayılar ve Tamsayılar: Bu konuda, doğal sayılar, tamsayılar ve onların özellikleri hakkında bilgi ediniriz. \n\n2. Kesirler ve Ondalık Sayılar: Kesirler ve ondalık sayılar arasındaki ilişkiyi anlamak ve bu sayılarla işlemler yapmak önemlidir.\n\n3. Oranlar ve Oransal İlişkiler: Bu konuda oranlar ve oransal ilişkiler arasındaki farkları anlamak ve bu konularda problemleri çözmek önemlidir.\n\n4. Eşitsizlikler: Eşitsizliklerin nasıl çözüldüğünü ve bu konularda problemleri çözmek için nasıl yaklaşıldığını öğreniriz.\n\n5. İki Boyutlu ve Üç Boyutlu Geometri: Bu konuda, düzlem ve küp gibi şekillerin özelliklerini ve özelliklerini anlamak önemlidir.\n\n6. İlişkiler ve Fonksiyonlar: Bu konuda, iki değişken arasındaki ilişkiyi anlamak ve bu ilişkileri fonksiyonlar olarak ifade etmek önemlidir.\n\n7. İstatistik ve Olasılık: Bu konuda, verileri analiz etmek ve olasılık hesaplamalarını yapmak önemlidir.\n\nBu konular, matematik dersinin temel unsurlarını içerir ve daha karmaşık matematiksel kavramlara geçiş yapmaya yardımcı olur."
+      },
+      {
+        "role": "user",
+        "content": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle."
+      },
+      {
+        "role": "assistant",
+        "content": "Tabii ki, size uygun bir soru sorabilirim. İşte 10. sınıf seviyesindeki bir soru:\n\n**Soru:** Bir karenin çevresi 40 cm olduğuna göre, karenin alanını hesaplayınız.\n\n**Cevap:** Kare çevresi 40 cm olduğuna göre, bir kenarının uzunluğu 40/4 = 10 cm olur. Kare alanını hesaplamak için, bir kenarın karesini alırız. Yani, alan = 10 cm × 10 cm = 100 cm²."
+      },
+      {
+        "role": "user",
+        "content": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle."
+      },
+      {
+        "role": "assistant",
+        "content": "Tabii ki, size uygun bir soru sorabilirim. İşte 10. sınıf seviyesindeki bir soru:\n\n**Soru:** Bir üçgenin iki kenarı 5 cm ve 7 cm olduğuna göre, üçüncü kenarın uzunluğu ne olabilir?\n\n**Cevap:** Üçgenin herhangi iki kenarının toplamı, üçüncü kenardan daha büyük olmalıdır. Bu nedenle, üçüncü kenarın uzunluğu 5 cm + 7 cm = 12 cm'den daha büyük olmalıdır. Ancak, üçüncü kenarın uzunluğu, diğer iki kenarın toplamından daha az olmalıdır. Yani, üçüncü kenarın uzunluğu 7 cm'den daha az olmalıdır. Bu nedenle, üçüncü kenarın uzunluğu 7 cm'den 12 cm'ye kadar olabilir."
+      },
+      {
+        "role": "user",
+        "content": "Bana seviyeme uygun bir matematik sorusu sor ve cevabımı bekle."
+      },
+      {
+        "role": "assistant",
+        "content": "Tabii ki, size uygun bir soru sorabilirim. İşte 10. sınıf seviyesindeki bir soru:\n\n**Soru:** Bir karenin çevresi 40 cm olduğuna göre, karenin alanını hesaplayınız.\n\n**Cevap:** Kare çevresi 40 cm olduğuna göre, bir kenarının uzunluğu 40/4 = 10 cm olur. Kare alanını hesaplamak için, bir kenarın karesini alırız. Yani, alan = 10 cm × 10 cm = 100 cm²."
+      }
+    ]
+  }
+]

@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Muhammed Can
+# Licensed under the GNU GPL v3.0.
 """Her öğrenci için ayrı JSON oyun kayıtları."""
 
 import json

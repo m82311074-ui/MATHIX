@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Muhammed Can
+# Licensed under the GNU GPL v3.0.
 """MATHİX — Fibonacci'nin Yılanı.
 
 Soru ekranı: Canvas üstüne gömülü Tkinter Frame → içerik ne kadar

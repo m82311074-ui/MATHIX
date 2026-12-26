@@ -1,4 +1,6 @@
 # -*- mode: python ; coding: utf-8 -*-
+# Copyright (C) 2026 Muhammed Can
+# Licensed under the GNU GPL v3.0.
 
 
 a = Analysis(

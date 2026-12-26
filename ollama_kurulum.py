@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Muhammed Can
+# Licensed under the GNU GPL v3.0.
 """
 MATHİX Ollama Manager - Tkinter Arayüzü
 Orijinal komut satırı programının işlevleri grafik arayüze taşınmıştır.
@@ -17,6 +19,7 @@ from tkinter import messagebox, simpledialog, ttk
 from tkinter.scrolledtext import ScrolledText
 
 VERSION = "0.6"
+DEFAULT_MODEL = "qwen2.5-coder:7b"
 LINUX_LIKE = ("Arch Linux", "Debian", "Fedora", "Linux")
 ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 
@@ -95,7 +98,7 @@ CATALOG = [
     _m("llama3.3:70b", 43.0, "llama", "genel", "En yüksek kalite; çok güçlü donanım gerektirir."),
     _m("qwen2.5-coder:1.5b", 1.0, "qwen-coder", "kod", "Hafif kod yardımcısı."),
     _m("qwen2.5-coder:3b", 1.9, "qwen-coder", "kod", "Küçük kod asistanı."),
-    _m("qwen2.5-coder:7b", 4.7, "qwen-coder", "kod", "Kod yazma ve hata ayıklama için çok iyi."),
+    _m(DEFAULT_MODEL, 4.7, "qwen-coder", "kod", "MATHİX varsayılanı; AI öğretmen ve öneriler için."),
     _m("qwen2.5-coder:14b", 9.0, "qwen-coder", "kod", "Güçlü kod asistanı."),
     _m("qwen2.5-coder:32b", 20.0, "qwen-coder", "kod", "Çok güçlü kod asistanı."),
     _m("deepseek-r1:1.5b", 1.1, "deepseek", "mantik", "Adım adım düşünen küçük model."),
@@ -195,13 +198,19 @@ def detect_hardware():
 
 
 def recommend_models(hw, installed=()):
-    """Donanıma uygun, birbirinden farklı en fazla 5 model döndürür: [(model, rozet), ...]"""
+    """Donanıma uygun önerileri döndürür; MATHİX varsayılanı ilk sıradadır."""
+    default = next((m for m in CATALOG if m["name"] == DEFAULT_MODEL), None)
     fits = [m for m in CATALOG
-            if m["name"] not in installed
+            if m["name"] != DEFAULT_MODEL
+            and m["name"] not in installed
             and m["size"] * MEM_OVERHEAD <= hw["budget"]
             and m["size"] + 2 <= hw["disk"]]
     picks = []
     badges = {}
+
+    if default:
+        picks.append(default)
+        badges[default["name"]] = "★ MATHİX varsayılanı"
 
     def take(cands, badge):
         for m in cands:
@@ -228,7 +237,6 @@ def recommend_models(hw, installed=()):
             break
         take([m], "Diğer seçenek")
     return [(m, badges[m["name"]]) for m in picks[:5]]
-
 
 # ─────────────────────────────────────────
 # ANA UYGULAMA
@@ -682,7 +690,7 @@ class OllamaManager(tk.Tk):
 
         ttk.Label(frm, style="Sub.TLabel", wraplength=580, justify="left",
                   text="Boyutlar yaklaşıktır. Tüm modelleri ollama.com/library adresinde "
-                       "görebilirsiniz. Zaten yüklü olan modeller öneriden çıkarılır."
+                       "görebilirsiniz. Diğer yüklü modeller öneriden çıkarılır; MATHİX varsayılanı listede tutulur."
                   ).pack(anchor="w", pady=(8, 0))
 
         def go():

@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Muhammed Can
+# Licensed under the GNU GPL v3.0.
 """MATHİX — Ramanujan'ın Yarışı.
 
 Süre bazlı matematik hız oyunu. Combo sistemi + renk geçişli timer.
@@ -14,7 +16,7 @@ from mathix.config import (
     BG_COLOR, CARD_COLOR, CARD_LIGHT, TEXT_COLOR, SECONDARY_TEXT,
     BLUE, BLUE_ACTIVE, GREEN, GREEN_ACTIVE, RED, YELLOW,
     ORANGE, ORANGE_ACTIVE,
-    FONT_TITLE, FONT_SUBTITLE, FONT_HEADING, FONT_BODY,
+    FONT_TITLE, FONT_SUBTITLE, FONT_HEADING, FONT_BODY, DEFAULT_OLLAMA_MODEL,
 )
 from mathix.ui.widgets import HoverButton
 from mathix.soru.uretici import soru_uret
@@ -849,7 +851,7 @@ class AIYarisFrame(tk.Frame):
             self.parent.after(0, lambda: self._hata(err))
 
         ai_stream_chat(
-            "ogretmen:latest", messages,
+            DEFAULT_OLLAMA_MODEL, messages,
             on_chunk, on_done, on_error, self.stop_event,
         )
 
@@ -873,7 +875,7 @@ class AIYarisFrame(tk.Frame):
         self.text.insert(
             "end",
             f"\n\n⚠️ AI'ya bağlanılamadı:\n{err}\n\n"
-            "Ollama'nın çalıştığından ve 'ogretmen:latest' modelinin "
+            "Ollama'nın çalıştığından ve 'qwen2.5-coder:7b' modelinin "
             "yüklü olduğundan emin ol.",
         )
         self.text.config(state="disabled")

@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Muhammed Can
+# Licensed under the GNU GPL v3.0.
 """Lightweight, dependency-free chiptune loops for the game screens."""
 import math
 import os

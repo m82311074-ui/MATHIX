@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Muhammed Can
+# Licensed under the GNU GPL v3.0.
 """Student login screen for the MATHİX desktop app."""
 import tkinter as tk
 

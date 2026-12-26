@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Muhammed Can
+# Licensed under the GNU GPL v3.0.
 """MATHİX — Alıştırma modu: ayarlar, quiz motoru, sonuç ve AI öneri ekranları.
 
 Akış:
@@ -17,7 +19,7 @@ from mathix.config import (
     BG_COLOR, CARD_COLOR, CARD_LIGHT, TEXT_COLOR, SECONDARY_TEXT,
     BLUE, BLUE_ACTIVE, GREEN, GREEN_ACTIVE, RED, YELLOW,
     PLAYER_DARK,
-    FONT_TITLE, FONT_SUBTITLE, FONT_HEADING, FONT_BODY, FONT_QUESTION,
+    FONT_TITLE, FONT_SUBTITLE, FONT_HEADING, FONT_BODY, FONT_QUESTION, DEFAULT_OLLAMA_MODEL,
 )
 from mathix.ui.widgets import HoverButton
 from mathix.soru import uretici
@@ -701,13 +703,17 @@ class AIOneriFrame(tk.Frame):
                 "role": "system",
                 "content": (
                     "Sen MATHİX eğitim platformunun AI Öğretmenisin. "
-                    "Bir öğrencinin matematik quiz cevaplarını analiz edip "
-                    "kişiselleştirilmiş, sıcak ve motive edici bir geri "
-                    "bildirim yazacaksın. Türkçe yaz. Başlıklar ve madde "
-                    "işaretleri kullan. 200 kelimeyi geçme. Eğer bazı "
-                    "soruların doğru cevabı '(AI değerlendirecek)' olarak "
-                    "işaretliyse, o soruların doğrusunu sen matematiksel "
-                    "olarak hesapla ve öğrencinin cevabını ona göre değerlendir."
+                    "Bir öğrencinin quiz cevaplarından yalnızca veriye dayalı, "
+                    "Türkçe ve motive edici geri bildirim üret. Uygulamanın verdiği "
+                    "doğrulanmış doğru/yanlış sayılarını aynen koru; yeniden "
+                    "hesaplayıp değiştirme. Yalnızca doğrulanmış yanlış cevaplardan "
+                    "zorlanılan konu çıkar ve her öneriyi ilgili yanlış soruya bağla. "
+                    "Konu soru metninden açıkça anlaşılmıyorsa konu adı uydurma. "
+                    "Doğrulanmamış cevapları yanlış veya doğru sayma; bunlardan "
+                    "öğrencinin başarısı hakkında sonuç çıkarma. Veride olmayan "
+                    "başarı, hata, konu veya alışkanlık iddiası üretme. Yanlış cevap "
+                    "yoksa yanlış konu/önerisi uydurma. Başlık ve maddeler kullan, "
+                    "200 kelimeyi geçme."
                 ),
             },
             {"role": "user", "content": prompt},
@@ -737,7 +743,7 @@ class AIOneriFrame(tk.Frame):
             self.parent.after(0, lambda: self._hata(err))
 
         ai_stream_chat(
-            "ogretmen:latest", messages,
+            DEFAULT_OLLAMA_MODEL, messages,
             on_chunk, on_done, on_error, self.stop_event,
         )
 
@@ -761,7 +767,7 @@ class AIOneriFrame(tk.Frame):
         self.text.insert(
             "end",
             f"\n\n⚠️ AI'ya bağlanılamadı:\n{err}\n\n"
-            "Ollama'nın çalıştığından ve 'ogretmen:latest' modelinin "
+            "Ollama'nın çalıştığından ve 'qwen2.5-coder:7b' modelinin "
             "yüklü olduğundan emin ol.",
         )
         self.text.config(state="disabled")
@@ -769,35 +775,50 @@ class AIOneriFrame(tk.Frame):
     # -------------------------------------------------- Prompt oluşturma --
     def _prompt_olustur(self):
         gecmis = self.sonuclar.get("cevap_gecmisi", [])
-        dogru = sum(1 for c in gecmis if c["dogru_mu"])
-        yanlis = sum(1 for c in gecmis if not c["dogru_mu"])
+        degerlendirilen = [
+            c for c in gecmis if c.get("kaynak") != "banka_bekliyor"
+        ]
+        dogru = sum(1 for c in degerlendirilen if c.get("dogru_mu"))
+        yanlis = len(degerlendirilen) - dogru
+        dogrulanmamis = len(gecmis) - len(degerlendirilen)
         sinif = self.parent.oyun_ayarlari.get("sinif", "?")
         zorluk = self.parent.oyun_ayarlari.get("zorluk", "Orta")
 
         satirlar = [
             f"Öğrenci seviyesi: {sinif}. sınıf",
             f"Zorluk: {zorluk}",
-            f"Sonuç: {dogru} doğru, {yanlis} yanlış",
-            "",
-            "TÜM SORULAR VE CEVAPLAR:",
+            f"Doğrulanmış sonuç: {dogru} doğru, {yanlis} yanlış",
+            f"Doğruluğu henüz belirlenmemiş cevap: {dogrulanmamis}",
+            "Aşağıdaki durum ve sayılar uygulama tarafından hesaplanmıştır; değiştirme.",
+            "SORU VE CEVAPLAR:",
         ]
 
         for c in gecmis:
-            durum = "✓" if c["dogru_mu"] else "✗"
+            if c.get("kaynak") == "banka_bekliyor":
+                durum = "DOĞRULANMADI — yanlış olarak sayma"
+                dogru_cevap = "Henüz doğrulanmadı"
+            else:
+                durum = "DOĞRU" if c.get("dogru_mu") else "YANLIŞ"
+                dogru_cevap = c.get("dogru", "Belirtilmemiş")
             satirlar.append(
-                f"{durum} Soru {c['soru_no']}: {c['soru']}\n"
-                f"   Öğrenci: {c['verilen']}\n"
-                f"   Doğru: {c['dogru']}"
+                f"[{durum}] Soru {c.get('soru_no', '?')}: {c.get('soru', '')}\n"
+                f"   Öğrenci cevabı: {c.get('verilen', '')}\n"
+                f"   Doğru cevap: {dogru_cevap}"
             )
 
-        satirlar.append("")
-        satirlar.append(
-            "Görev: Öğrenciye kişisel geri bildirim yaz. Şunları içersin:\n"
-            "1) Kısa bir motivasyon cümlesi\n"
-            "2) Hangi konularda zorlandığının analizi\n"
-            "3) 2-3 somut çalışma önerisi\n"
-            "4) Son bir cesaretlendirme"
-        )
+        satirlar += [
+            "",
+            "Görev: Öğrenciye kısa ve destekleyici geri bildirim yaz.",
+            "Sadece doğrulanmış yanlış cevaplardan zorlanılan alan çıkar; öneriyi "
+            "ilgili yanlış soruya bağla.",
+            "Konu adını yalnızca soru açıkça gösteriyorsa kullan. Belirsizse konu "
+            "adı uydurma ve belirlenemediğini söyle.",
+            "Doğrulanmış doğru cevaplardan söz edebilirsin. Doğrulanmamış cevapları "
+            "başarı veya hata olarak yorumlama.",
+            "Doğru/yanlış sayılarını tekrarlarken verilen doğrulanmış sayıları aynen kullan. "
+            "Veride olmayan başarı, hata, konu veya çalışma alışkanlığı uydurma.",
+            "2-3 kısa, somut çalışma önerisi ve cesaretlendirici bir kapanış ekle.",
+        ]
         return "\n".join(satirlar)
 
     # ---------------------------------------------------- Navigasyon --

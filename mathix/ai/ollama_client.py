@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Muhammed Can
+# Licensed under the GNU GPL v3.0.
 """MATHİX — Ollama yerel LLM istemcisi.
 
 Yerel Ollama sunucusu (http://127.0.0.1:11434) ile HTTP üzerinden konuşur.
@@ -8,7 +10,7 @@ import re
 import threading
 import urllib.request
 
-from mathix.config import OLLAMA_BASE_URL
+from mathix.config import DEFAULT_OLLAMA_MODEL, OLLAMA_BASE_URL
 
 
 class _ThinkTagParser:
@@ -76,7 +78,7 @@ def ai_stream_chat(model, messages, on_chunk, on_done, on_error, stop_event,
     """Ollama'ya stream chat isteği gönder.
 
     Args:
-        model: Ollama model adı (örn. "ogretmen:latest")
+        model: Ollama model adı (örn. "qwen2.5-coder:7b")
         messages: [{"role": "user"/"assistant"/"system", "content": "..."}]
         on_chunk: token geldiğinde çağrılır (token: str)
         on_done: bittiğinde çağrılır (full_text: str, stopped: bool)
@@ -173,7 +175,7 @@ def ai_yanit_al(prompt, callback):
     ]
     chunks = []
     ai_stream_chat(
-        "ogretmen:latest",
+        DEFAULT_OLLAMA_MODEL,
         messages,
         lambda t: chunks.append(t),
         lambda text, stopped: callback(text),

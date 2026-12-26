@@ -1,7 +1,10 @@
+# Copyright (C) 2026 Muhammed Can
+# Licensed under the GNU GPL v3.0.
 """Streaming AI hint panel shared by the math games."""
 import threading
 import tkinter as tk
 
+from mathix.config import DEFAULT_OLLAMA_MODEL
 from mathix.ai.ollama_client import ai_stream_chat
 
 
@@ -126,7 +129,7 @@ class GameAIHint:
             ui(self._show_error, error)
 
         ai_stream_chat(
-            "gemma4:e4b", messages, on_chunk, on_done, on_error,
+            DEFAULT_OLLAMA_MODEL, messages, on_chunk, on_done, on_error,
             self.stop_event, on_thinking=on_thinking,
         )
 

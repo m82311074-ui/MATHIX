@@ -1,19 +1,23 @@
+# Copyright (C) 2026 Muhammed Can
+# Licensed under the GNU GPL v3.0.
 """MATHİX — AI Öğretmen sohbet ekranı (gerçek zamanlı stream)."""
 import threading
 import tkinter as tk
+import re
+from fractions import Fraction
 from tkinter import messagebox
 from uuid import uuid4
 
 from mathix.config import (
     BG_COLOR, CARD_COLOR, CARD_LIGHT, TEXT_COLOR, SECONDARY_TEXT,
-    BLUE, BLUE_ACTIVE, GREEN_ACTIVE, RED,
+    BLUE, BLUE_ACTIVE, GREEN_ACTIVE, RED, DEFAULT_OLLAMA_MODEL,
 )
 from mathix.ui.widgets import HoverButton
 from mathix.ai.ollama_client import ollama_modellerini_al, ai_stream_chat
 from mathix.ai.cloud_client import ai_cloud_chat, DEFAULT_MODELS
 from mathix.ai import sohbet_gecmisi
+from mathix.soru.uretici import soru_uret
 
-DEFAULT_OLLAMA_MODEL = "qwen2.5-coder:7b"
 
 # ==============================================================================
 # AI ÖĞRETMEN EKRANI
@@ -30,6 +34,8 @@ class AIOgretmenFrame(tk.Frame):
         self._scroll_sequences = ("<MouseWheel>", "<Button-4>", "<Button-5>")
         self.stop_event = threading.Event()
         self.history = []
+        self.pending_example_answer = None
+        self.pending_example_question = None
         self.active_chat_id = None
         self._history_window = None
         self._thinking_widgets = {}
@@ -280,14 +286,19 @@ class AIOgretmenFrame(tk.Frame):
         tk.Label(dialog, text="ChatGPT veya Gemini API bağlantısı",
                  font=("Arial", 14, "bold"), fg=TEXT_COLOR,
                  bg=CARD_COLOR).pack(anchor="w", padx=20, pady=(18, 10))
-        provider_var = tk.StringVar(value="ChatGPT")
+        initial_provider = self.active_provider or "ChatGPT"
+        provider_var = tk.StringVar(value=initial_provider)
         model_var = tk.StringVar(value=DEFAULT_MODELS[provider_var.get()])
+        delete_button = None
         key_var = tk.StringVar()
 
         def provider_changed(value):
-            model_var.set(self.cloud_profiles.get(value, {}).get(
-                "model", DEFAULT_MODELS[value]))
-            key_var.set(self.cloud_profiles.get(value, {}).get("api_key", ""))
+            profile = self.cloud_profiles.get(value)
+            model_var.set(profile.get("model", DEFAULT_MODELS[value]) if profile
+                          else DEFAULT_MODELS[value])
+            key_var.set(profile.get("api_key", "") if profile else "")
+            if delete_button is not None:
+                delete_button.config(state="normal" if profile else "disabled")
 
         form = tk.Frame(dialog, bg=CARD_COLOR)
         form.pack(fill="x", padx=20)
@@ -328,6 +339,34 @@ class AIOgretmenFrame(tk.Frame):
         actions = tk.Frame(dialog, bg=CARD_COLOR)
         actions.pack(fill="x", padx=20, pady=(0, 18))
 
+        def delete_profile():
+            provider = provider_var.get()
+            if provider not in self.cloud_profiles:
+                return
+            if not messagebox.askyesno(
+                "API profilini sil",
+                f"{provider} API anahtarı ve model profili bu oturumdan silinsin mi?",
+                parent=dialog,
+            ):
+                return
+            self.cloud_profiles.pop(provider, None)
+            if self.active_provider == provider:
+                self.active_provider = None
+                self.api_btn.config(text="＋ API Ekle")
+                if DEFAULT_OLLAMA_MODEL in self.available_ollama_models:
+                    self.set_status("Qwen modeli hazır", GREEN_ACTIVE)
+                else:
+                    self.set_status("Ollama modeline dönüldü", BLUE_ACTIVE)
+            dialog.destroy()
+
+        delete_button = tk.Button(
+            actions, text="API'yi Sil", command=delete_profile,
+            bg="#8B3338", fg=TEXT_COLOR, activebackground="#A9444A",
+            relief="flat", padx=12, pady=7, cursor="hand2",
+            state="normal" if provider_var.get() in self.cloud_profiles else "disabled",
+        )
+        delete_button.pack(side="left")
+
         def save_profile():
             provider = provider_var.get()
             key = key_var.get().strip()
@@ -343,7 +382,7 @@ class AIOgretmenFrame(tk.Frame):
 
         tk.Button(actions, text="Vazgeç", command=dialog.destroy,
                   bg="#263A52", fg=TEXT_COLOR, relief="flat",
-                  padx=12, pady=7, cursor="hand2").pack(side="left")
+                  padx=12, pady=7, cursor="hand2").pack(side="left", padx=(7, 0))
         tk.Button(actions, text="API'yi Kaydet ve Kullan",
                   command=save_profile, bg=BLUE, fg="white",
                   activebackground=BLUE_ACTIVE, relief="flat",
@@ -493,6 +532,8 @@ class AIOgretmenFrame(tk.Frame):
             return
         self._aktif_sohbeti_kaydet()
         self.history = []
+        self.pending_example_answer = None
+        self.pending_example_question = None
         self.active_chat_id = None
         self.prompt_entry.delete("1.0", "end")
         self.auto_scroll = True
@@ -597,6 +638,8 @@ class AIOgretmenFrame(tk.Frame):
             self._gecmis_listesini_yenile()
             return
         self.active_chat_id = loaded["id"]
+        self.pending_example_answer = None
+        self.pending_example_question = None
         self.history = list(loaded.get("messages", []))
         self.prompt_entry.delete("1.0", "end")
         self.auto_scroll = True
@@ -638,6 +681,8 @@ class AIOgretmenFrame(tk.Frame):
         if self.active_chat_id == chat["id"]:
             self.active_chat_id = None
             self.history = []
+            self.pending_example_answer = None
+            self.pending_example_question = None
             self._mesajlari_temizle()
             self.welcome_message()
             self.chat_canvas.after_idle(self._yeni_sohbet_konumlandir)
@@ -658,6 +703,8 @@ class AIOgretmenFrame(tk.Frame):
             return
         self.active_chat_id = None
         self.history = []
+        self.pending_example_answer = None
+        self.pending_example_question = None
         self._mesajlari_temizle()
         self.welcome_message()
         self.chat_canvas.after_idle(self._yeni_sohbet_konumlandir)
@@ -675,6 +722,66 @@ class AIOgretmenFrame(tk.Frame):
         self.gonder()
         return "break"
 
+    @staticmethod
+    def _ornek_soru_istendi(text):
+        normalized = text.lower().translate(str.maketrans({
+            "ı": "i", "İ": "i", "ş": "s", "ğ": "g",
+            "ü": "u", "ö": "o", "ç": "c",
+        }))
+        soru_istegi = any(phrase in normalized for phrase in (
+            "ornek soru", "soru sor", "matematik sorusu sor",
+        ))
+        cozum_istegi = any(phrase in normalized for phrase in (
+            "coz", "cozumu", "cozumunu", "cevabi ne", "cevabini ver",
+            "cevabini soyle", "yaniti ne",
+        ))
+        return soru_istegi and not cozum_istegi
+
+    @staticmethod
+    def _sayisal_cevap(text):
+        """Read a numeric answer (including decimal comma and simple fractions)."""
+        normalized = text.strip().lower().translate(str.maketrans({
+            "ı": "i", "ş": "s", "ğ": "g", "ü": "u", "ö": "o", "ç": "c",
+        }))
+        normalized = re.sub(r"^cevabim\s*[:=]?\s*", "", normalized)
+        normalized = re.sub(r"^x\s*=\s*", "", normalized)
+        if not re.fullmatch(r"[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)(?:\s*/\s*[+-]?\d+)?", normalized):
+            return None
+        try:
+            return Fraction(normalized.replace(" ", "").replace(",", "."))
+        except (ValueError, ZeroDivisionError):
+            return None
+
+    def _ornek_soru_goster(self, user_text):
+        soru, cevap = soru_uret(self.student_grade, "Orta", kullan_bank=False)
+        self.pending_example_question = soru
+        self.pending_example_answer = Fraction(str(cevap))
+        self.add_message("user", user_text)
+        self.history.append({"role": "user", "content": user_text})
+        self.add_message("assistant", f"🧩 Örnek soru\n\n{soru}")
+        self.history.append({"role": "assistant", "content": f"🧩 Örnek soru\n\n{soru}"})
+        self._aktif_sohbeti_kaydet()
+        self.set_status("Cevabını bekliyorum", GREEN_ACTIVE)
+
+    def _ornek_cevabi_kontrol_et(self, user_text, value):
+        dogru = value == self.pending_example_answer
+        self.add_message("user", user_text)
+        self.history.append({"role": "user", "content": user_text})
+        if dogru:
+            feedback = "Doğru! ✅ Cevabın doğru. İstersen yeni bir örnek soru isteyebilirsin."
+            self.pending_example_answer = None
+            self.pending_example_question = None
+            self.set_status("Cevap doğru", GREEN_ACTIVE)
+        else:
+            feedback = (
+                "Bu cevap doğru görünmüyor. Sorudaki işlemleri yeniden kontrol et; "
+                "istersen ipucu isteyip tekrar deneyebilirsin."
+            )
+            self.set_status("Bir kez daha deneyebilirsin", BLUE_ACTIVE)
+        self.add_message("assistant", feedback)
+        self.history.append({"role": "assistant", "content": feedback})
+        self._aktif_sohbeti_kaydet()
+
     def gonder(self):
         if not self.screen_alive or self.streaming:
             return
@@ -682,6 +789,16 @@ class AIOgretmenFrame(tk.Frame):
         if not text:
             return
         self.prompt_entry.delete("1.0", "end")
+
+        if self.pending_example_answer is not None:
+            answer_value = self._sayisal_cevap(text)
+            if answer_value is not None:
+                self._ornek_cevabi_kontrol_et(text, answer_value)
+                return
+
+        if self._ornek_soru_istendi(text):
+            self._ornek_soru_goster(text)
+            return
 
         self.auto_scroll = True
         self.streaming = True
@@ -712,6 +829,13 @@ class AIOgretmenFrame(tk.Frame):
                 "iste. Matematik hesabını yapmadan doğruluk iddiasında bulunma."
             ),
         }
+        if self.pending_example_answer is not None:
+            system_message["content"] += (
+                f" Bekleyen alıştırma sorusu: {self.pending_example_question}. "
+                "Uygulama öğrencinin sayısal cevabını kendisi kontrol edecektir. "
+                "Öğrenci ipucu isterse yalnızca bu soruya yönelik, cevabı veya "
+                "sonucu açıklamayan kısa bir ipucu ver; doğru/yanlış hükmü verme."
+            )
         conversation = [system_message] + self.history[-12:]
 
         def on_chunk(token):

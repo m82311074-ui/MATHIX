@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Muhammed Can
+# Licensed under the GNU GPL v3.0.
 """MATHİX — Ana menü ve oyun menüsü ekranları."""
 import tkinter as tk
 from tkinter import messagebox
@@ -71,7 +73,7 @@ class MainMenuFrame(tk.Frame):
         HoverButton(
             left_frame, bg_color=RED, active_bg=PLAYER_DARK,
             text="OYUNDAN ÇIK",
-            command=parent.quit,
+            command=parent.destroy,
             height=2, width=28,
         ).pack(anchor="w", pady=6)
 

@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Muhammed Can
+# Licensed under the GNU GPL v3.0.
 """Small standard-library clients for optional OpenAI and Gemini chat APIs."""
 import json
 import threading

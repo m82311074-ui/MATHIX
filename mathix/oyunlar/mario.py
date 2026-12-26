@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Muhammed Can
+# Licensed under the GNU GPL v3.0.
 """MATHİX — Euler'ün Macerası (Mario tarzı platform oyunu).
 
 Özellikler:
